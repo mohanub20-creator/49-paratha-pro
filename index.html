@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>49 Parathas - Fresh Parathas & Combos | Direct Delivery</title>
+    <meta name="description" content="Order hot Aloo, Paneer, Gobhi Parathas & Combos from 49 Parathas cloud kitchen. No third-party apps. Direct orders via WhatsApp. Fast delivery. Call/WhatsApp: +91 7248700377">
+    <meta name="keywords" content="parathas, cloud kitchen, online food order, Indian food, combos, delivery, aloo paratha, paneer paratha, gobhi paratha">
+    <meta name="author" content="49 Parathas">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="49 Parathas - Order Online">
+    <meta property="og:description" content="Delicious Parathas direct from kitchen. Combos starting ₹150. Fast delivery in your area.">
+    <meta property="og:image" content="https://images.archanaskitchen.com/images/recipe-collection/recipe-collections/Indian_Paratha_586e44338b.jpg">
+    <meta property="og:url" content="https://mohanub20-creator.github.io/49-paratha-v3/">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://mohanub20-creator.github.io/49-paratha-v3/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "49 Parathas",
+      "description": "Cloud kitchen specializing in fresh parathas and combos with direct delivery.",
+      "url": "https://mohanub20-creator.github.io/49-paratha-v3/",
+      "telephone": "+917248700377",
+      "servesCuisine": "Indian",
+      "priceRange": "₹",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Your City",
+        "addressRegion": "State",
+        "postalCode": "PIN",
+        "addressCountry": "IN"
+      },
+      "paymentAccepted": "UPI, Cash"
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header aria-label="Site Header">
+        <h1 id="kitchen-name">49 Parathas</h1>
+        <button id="lang-toggle" aria-label="Toggle Language">हिंदी</button>
+    </header>
+
+    <nav id="mobile-nav" class="hamburger-nav" aria-label="Mobile Navigation" style="display: none;">
+        <button id="close-nav" aria-label="Close Navigation">&times;</button>
+        <ul>
+            <li><a href="#hero" onclick="showSection('hero')">Home</a></li>
+            <li><a href="#menu" onclick="showSection('menu')">Menu</a></li>
+            <li><a href="#cart" onclick="showSection('cart')">Cart</a></li>
+        </ul>
+    </nav>
+
+    <button id="hamburger" aria-label="Open Mobile Menu" style="display: none;">☰</button>
+
+    <section id="hero" aria-label="Hero Section">
+        <div class="hero-content">
+            <h2 id="hero-welcome">Welcome to 49 Parathas</h2>
+            <p id="hero-desc">Fresh, hot parathas delivered directly to you!</p>
+            <button id="order-now" aria-label="Order Now">Order Now</button>
+        </div>
+    </section>
+
+    <main>
+        <section id="menu" aria-label="Menu" role="region">
+            <h2 id="single-parathas-title">Single Parathas</h2>
+            <div id="single-parathas" class="menu-section"></div>
+
+            <h2 id="combo-offers-title">Combo Offers</h2>
+            <div id="combo-offers" class="menu-section"></div>
+        </section>
+
+        <section id="cart" style="display: none;" aria-label="Shopping Cart" role="region">
+            <h2 id="cart-title">Your Cart</h2>
+            <div id="cart-items" role="list"></div>
+            <p id="cart-message" style="color: red; display: none;" role="alert">Your cart is empty. Add items to order.</p>
+            <div id="cart-summary" aria-label="Cart Summary">
+                <p id="subtotal">Subtotal: ₹0</p>
+                <p id="delivery-charge">Delivery: ₹40 (free over ₹200)</p>
+                <p id="total">Total: ₹0</p>
+            </div>
+            <button id="clear-cart" aria-label="Clear Cart">Clear Cart</button>
+            <button id="order-whatsapp" aria-label="Order on WhatsApp">Order on WhatsApp</button>
+            <button id="proceed-checkout" disabled aria-label="Proceed to Checkout">Proceed to Checkout</button>
+        </section>
+
+        <section id="checkout" style="display: none;" aria-label="Checkout" role="region">
+            <h2 id="checkout-title">Checkout</h2>
+            <form id="checkout-form" aria-label="Checkout Form">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" required aria-required="true" aria-describedby="name-error">
+                    <p id="name-error" class="error" style="display: none;">Please enter your name.</p>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number:</label>
+                    <input type="tel" id="mobile" required pattern="[0-9]{10}" aria-required="true" aria-describedby="mobile-error">
+                    <p id="mobile-error" class="error" style="display: none;">Please enter a valid 10-digit mobile number.</p>
+                </div>
+                <div class="form-group">
+                    <label for="address">Full Delivery Address:</label>
+                    <textarea id="address" required rows="3" aria-required="true" aria-describedby="address-error"></textarea>
+                    <p id="address-error" class="error" style="display: none;">Please enter your address.</p>
+                </div>
+                <div class="form-group">
+                    <label for="pincode">Pincode:</label>
+                    <input type="text" id="pincode" required pattern="[0-9]{6}" title="6-digit pincode" aria-required="true" aria-describedby="pincode-error">
+                    <p id="pincode-error" class="error" style="display: none;">Please enter a valid 6-digit pincode.</p>
+                </div>
+                <div class="form-group">
+                    <label for="payment-mode">Payment Mode:</label>
+                    <select id="payment-mode" aria-label="Select Payment Mode">
+                        <option value="upi">UPI</option>
+                        <option value="cod">Cash on Delivery</option>
+                    </select>
+                </div>
+                <div id="payment-section" aria-label="UPI Payment Options">
+                    <h3>Pay via UPI</h3>
+                    <div class="upi-options">
+                        <a id="phonepe-link" class="upi-button" href="#" aria-label="Pay with PhonePe">Pay with PhonePe</a>
+                        <img id="phonepe-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3D7248700377%40ybl%26pn%3D49%2520Parathas%26am%3D0%26cu%3DINR%26tn%3DPayment%2520for%252049%2520Parathas" alt="PhonePe UPI QR Code - Scan to pay (enter amount manually)" loading="lazy">
+                        <p>PhonePe: 7248700377@ybl</p>
+                    </div>
+                    <div class="upi-options">
+                        <a id="gpay-link" class="upi-button" href="#" aria-label="Pay with Google Pay">Pay with Google Pay</a>
+                        <img id="gpay-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3Dphysicsfables%40okhdfcbank%26pn%3D49%2520Parathas%26am%3D0%26cu%3DINR%26tn%3DPayment%2520for%252049%2520Parathas" alt="Google Pay UPI QR Code - Scan to pay (enter amount manually)" loading="lazy">
+                        <p>Google Pay: physicsfables@okhdfcbank</p>
+                    </div>
+                    <div class="upi-options">
+                        <a id="paytm-link" class="upi-button" href="#" aria-label="Pay with Paytm">Pay with Paytm</a>
+                        <img id="paytm-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3D7248700377%40ptaxis%26pn%3D49%2520Parathas%26am%3D0%26cu%3DINR%26tn%3DPayment%2520for%252049%2520Parathas" alt="Paytm UPI QR Code - Scan to pay (enter amount manually)" loading="lazy">
+                        <p>Paytm: 7248700377@ptaxis</p>
+                    </div>
+                    <p><strong>Note:</strong> After payment, enter the amount in the app and click Confirm Order below.</p>
+                </div>
+                <button type="button" id="payment-done" aria-label="Confirm Order">Confirm Order</button>
+            </form>
+        </section>
+
+        <div id="summary-modal" class="modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-content">
+                <span class="close-modal" aria-label="Close modal">&times;</span>
+                <h2 id="modal-title">Order Summary</h2>
+                <div id="summary-items" role="list"></div>
+                <div id="summary-total" aria-label="Summary Total"></div>
+                <button id="edit-cart" aria-label="Edit Cart">Edit Cart</button>
+                <button id="cancel-order" aria-label="Cancel">Cancel</button>
+                <button id="confirm-summary" aria-label="Confirm Order">Confirm</button>
+            </div>
+        </div>
+
+        <section id="confirmation" style="display: none;" aria-label="Order Confirmation" role="region">
+            <h2 id="confirmation-title">Thank You!</h2>
+            <p id="confirmation-message">Your order ID: <span id="order-id"></span></p>
+            <div id="confirmation-summary" aria-label="Confirmation Summary"></div>
+            <p>Estimated Delivery: <span id="timer" aria-live="polite">30:00</span></p>
+            <button id="back-home" aria-label="Back to Home">Back to Home</button>
+        </section>
+    </main>
+
+    <footer aria-label="Footer">
+        <p>🍳 49 Parathas Cloud Kitchen | Call/WhatsApp: <a href="tel:+917248700377">+91 7248700377</a> | Direct Orders Only | No third-party delivery</p>
+        <div class="share-qr">
+            <h3>Share Our Website</h3>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fmohanub20-creator.github.io%2F49-paratha-v3%2F" alt="QR Code to share 49 Parathas website" loading="lazy">
+            <p>Scan to visit or share with friends!</p>
+        </div>
+    </footer>
+
+    <div id="floating-whatsapp" aria-label="WhatsApp Order">
+        <a href="https://wa.me/917248700377?text=Hi%2C%20I%20want%20to%20order%20from%2049%20Parathas!" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+    </div>
+
+    <div id="sticky-cart" aria-label="View Cart">
+        <button id="view-cart" tabindex="0">View Cart (<span id="cart-count" aria-live="polite">0</span>)</button>
+    </div>
+
+</body>
+</html>

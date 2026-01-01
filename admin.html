@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>49 Parathas Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="admin.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>49 Parathas Admin Panel</h1>
+    </header>
+
+    <section id="login" style="display: block;">
+        <form id="login-form">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+            <button type="submit">Login</button>
+        </form>
+    </section>
+
+    <section id="admin" style="display: none;">
+        <h2>Manage Menu</h2>
+        <div id="menu-list"></div>
+        <h3>Add/Edit Item</h3>
+        <form id="menu-form">
+            <input type="hidden" id="edit-id">
+            <label for="item-id">ID (unique):</label>
+            <input type="text" id="item-id" required>
+            <label for="category">Category (single/combo):</label>
+            <input type="text" id="category" required>
+            <label for="price">Price:</label>
+            <input type="number" id="price" required>
+            <label for="image">Image URL:</label>
+            <input type="text" id="image" required>
+            <button type="submit">Save Item</button>
+        </form>
+
+        <h2>Orders</h2>
+        <div id="orders-list"></div>
+    </section>
+</body>
+</html>
